@@ -83,7 +83,7 @@ Die App nutzt diese URL-Schemata:
 - `revenuecat://purchase?external_id={SUPABASE_USER_UUID}&product={PRODUCT_ID}` — startet den nativen Kauf-Flow. `external_id` = Supabase `auth.users.id` (auch für Gäste).
 - `revenuecat://login?external_id={UUID}` — nur wenn ein Gäste-Kauf an ein **schon bestehendes** Konto gehängt wird (Despia-Nähe zu RevenueCat `logIn()`).
 - `itms-apps://apps.apple.com/account/subscriptions` — Apples native Abo-Verwaltung.
-- `push://register?external_id={UUID}` — Push-Registrierung; wird bei Session-Restore ausgelöst.
+- `setonesignalplayerid://?user_id={UUID}` — verknüpft Gerät mit OneSignal (external_id = Supabase user.id); bei jedem Start mit Login.
 
 Der Aufruf läuft über `window.despia(url)` (vom Wrapper injiziert) mit Fallback
 auf `webkit.messageHandlers.despia.postMessage`. **Ausserhalb des Wrappers**
